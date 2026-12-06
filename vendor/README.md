@@ -5,3 +5,8 @@ Biblioteki dołączone lokalnie (Chrome nie pozwala wtyczkom ładować kodu z CD
 
 Aktualizacja: `npm pack @huggingface/transformers@<wersja>`, skopiuj `dist/transformers.min.js`,
 a z `onnxruntime-web` w wersji z jego package.json – pliki `dist/ort-wasm-simd-threaded.asyncify.*`.
+
+**Po każdej aktualizacji `transformers.min.js`** podmień w nim zapasowy adres CDN onnxruntime-web
+(`` `https://cdn.jsdelivr.net/npm/onnxruntime-web@${…}/dist/` ``) na `new URL("./",import.meta.url).href`.
+Chrome Web Store odrzuca paczkę z adresem do zdalnego kodu, nawet gdy ta ścieżka się nie wykonuje
+(`tests/remotecode.test.mjs` to sprawdza).
