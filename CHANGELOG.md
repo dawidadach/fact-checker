@@ -2,6 +2,15 @@
 
 Rozwinięcie wtyczki [dawidadach/fact-checker](https://github.com/dawidadach/fact-checker) (punkt wyjścia: v0.4.1).
 
+## 0.7.11 – 6 grudnia 2026
+
+### Poprawki
+- **Bez adresu do kodu z sieci (wymóg Chrome Web Store).** Biblioteka Transformers.js (lokalna zamiana mowy na tekst)
+  miała zapasową ścieżkę, która przy braku ustawień pobierała silnik ONNX Runtime z CDN jsDelivr. Wtyczka zawsze
+  wskazuje pliki dołączone do paczki, więc ta ścieżka nigdy się nie wykonywała, ale sklep traktuje sam adres jako
+  „zdalnie ładowany kod” i grozi usunięciem wtyczki. Adres w `vendor/transformers.min.js` jest teraz zamieniony na
+  folder samej biblioteki w paczce, a nowy test pilnuje, żeby w kodzie wtyczki nie pojawił się żaden adres CDN.
+
 ## 0.7.10 – 15 listopada 2026
 
 ### Poprawki
